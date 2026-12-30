@@ -1,13 +1,12 @@
 -- ============================================================
---  ROSTCLUB — FULL (Delta, телефон)
---  XRay + Aimbot + AutoFire + ESP + Fullbright + FOV + Potato + Меню
+--  ROSTCLUB — FULL (Delta, телефон) — БЕЗ AUTOFIRE
+--  XRay + Aimbot + ESP + Fullbright + FOV + Potato + Меню
 -- ============================================================
 local Players       = game:GetService("Players")
 local RunService    = game:GetService("RunService")
 local UIS           = game:GetService("UserInputService")
 local Lighting      = game:GetService("Lighting")
 local HttpService   = game:GetService("HttpService")
-local VIM           = game:GetService("VirtualInputManager")
 local LocalPlayer   = Players.LocalPlayer
 local Drawing       = Drawing or (getgenv and getgenv().Drawing)
 
@@ -21,9 +20,6 @@ local AimConfig = {
     FOV        = 120,
     TeamCheck  = true,
 }
-
-local AutoFireDelay      = 0.1
-local AutoFireThread     = nil
 
 local XRayEnabled        = false
 local ESPEnabled         = false
@@ -232,34 +228,6 @@ local function getNearestTarget()
         end
     end
     return best
-end
-
--- ============================================================
---  AUTOFIRE
--- ============================================================
-local function fireOnce()
-    pcall(function()
-        VIM:SendMouseButtonEvent(0, 0, 0, true, game, 0)
-        task.wait(0.02)
-        VIM:SendMouseButtonEvent(0, 0, 0, false, game, 0)
-    end)
-end
-
-local function startAutoFire()
-    if AutoFireThread then return end
-    AutoFireThread = task.spawn(function()
-        while AimConfig.Enabled do
-            fireOnce()
-            task.wait(AutoFireDelay)
-        end
-    end)
-end
-
-local function stopAutoFire()
-    if AutoFireThread then
-        task.cancel(AutoFireThread)
-        AutoFireThread = nil
-    end
 end
 
 RunService.RenderStepped:Connect(function()
@@ -689,8 +657,6 @@ aimToggle.MouseButton1Click:Connect(function()
     aimBtn.Text = AimConfig.Enabled and "AIM\nON" or "AIM\nOFF"
     aimBtn.BackgroundColor3 = AimConfig.Enabled and Color3.fromRGB(80, 30, 30) or Color3.fromRGB(30, 30, 40)
     aimStroke.Color = AimConfig.Enabled and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(255, 80, 80)
-
-    if AimConfig.Enabled then startAutoFire() else stopAutoFire() end
 end)
 
 local aimPartLabel = Instance.new("TextLabel")
@@ -940,8 +906,6 @@ aimBtn.MouseButton1Click:Connect(function()
     aimBtn.Text = AimConfig.Enabled and "AIM\nON" or "AIM\nOFF"
     aimBtn.BackgroundColor3 = AimConfig.Enabled and Color3.fromRGB(80, 30, 30) or Color3.fromRGB(30, 30, 40)
     aimStroke.Color = AimConfig.Enabled and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(255, 80, 80)
-
-    if AimConfig.Enabled then startAutoFire() else stopAutoFire() end
 end)
 
 xrayBtn.MouseButton1Click:Connect(function()
